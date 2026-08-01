@@ -1,0 +1,30 @@
+{
+  "extends": "@clarity/config/typescript/react-native",
+  "compilerOptions": {
+    "paths": {
+      "@clarity/ui": [
+        "../../packages/ui/src"
+      ],
+      "@clarity/ui/*": [
+        "../../packages/ui/src/*"
+      ],
+      "@clarity/api": [
+        "../../packages/api/src"
+      ],
+      "@clarity/api/*": [
+        "../../packages/api/src/*"
+      ]
+    }
+  },
+  "include": [
+    ".",
+    "../../packages/ui/src",
+    "../../packages/api/src",
+    "nativewind-env.d.ts",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": [
+    "../../packages/api/src/__tests__"
+  ]
+}

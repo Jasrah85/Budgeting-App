@@ -1,0 +1,21 @@
+{
+  "extends": "@clarity/config/typescript/web",
+  "compilerOptions": {
+    "paths": {
+      "@clarity/ui": ["../../packages/ui/src"],
+      "@clarity/ui/*": ["../../packages/ui/src/*"],
+      "@clarity/api": ["../../packages/api/src"],
+      "@clarity/api/*": ["../../packages/api/src/*"],
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "../../packages/ui/src",
+    "../../packages/api/src"
+  ],
+  "exclude": ["node_modules"]
+}

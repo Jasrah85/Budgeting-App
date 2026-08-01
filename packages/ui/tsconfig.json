@@ -1,0 +1,4 @@
+{
+  "extends": "@clarity/config/typescript/react-native",
+  "include": ["src"]
+}
