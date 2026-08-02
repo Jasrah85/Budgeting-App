@@ -578,7 +578,10 @@ function PaymentDatePicker({
     ];
   }, [dueDate]);
 
-  const cells = useMemo(() => {
+  // Explicit row chunks + flex:1 per cell avoids the Yoga floating-point
+  // rounding issue with flex-wrap + width:"14.285...%" that drops Saturday
+  // to a new row. Mirrors the calendar in app/(tabs)/upcoming.tsx.
+  const weeks = useMemo(() => {
     const year = visibleMonth.getFullYear();
     const month = visibleMonth.getMonth();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -589,7 +592,11 @@ function PaymentDatePicker({
     for (let day = 1; day <= daysInMonth; day += 1) items.push(day);
     while (items.length % 7 !== 0) items.push(null);
 
-    return items;
+    const rows: Array<Array<number | null>> = [];
+    for (let i = 0; i < items.length; i += 7) {
+      rows.push(items.slice(i, i + 7));
+    }
+    return rows;
   }, [visibleMonth]);
 
   const monthLabel = visibleMonth.toLocaleDateString('en-US', {
@@ -670,49 +677,51 @@ function PaymentDatePicker({
 
         <View className="flex-row">
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((label, index) => (
-            <View key={`${label}-${index}`} style={{ width: `${100 / 7}%` }} className="items-center pb-2">
+            <View key={`${label}-${index}`} className="flex-1 items-center pb-2">
               <Text variant="caption" style={{ color: c.mutedText, fontWeight: '700' }}>{label}</Text>
             </View>
           ))}
         </View>
 
-        <View className="flex-row flex-wrap">
-          {cells.map((day, index) => {
-            if (!day) {
-              return <View key={`empty-${index}`} style={{ width: `${100 / 7}%`, height: 40 }} />;
-            }
+        {weeks.map((week, weekIndex) => (
+          <View key={`week-${weekIndex}`} className="flex-row">
+            {week.map((day, dayIndex) => {
+              if (!day) {
+                return <View key={`empty-${weekIndex}-${dayIndex}`} style={{ height: 40 }} className="flex-1" />;
+              }
 
-            const value = toISODate(new Date(
-              visibleMonth.getFullYear(),
-              visibleMonth.getMonth(),
-              day,
-            ));
-            const isSelected = value === selectedDate;
-            const isDueDate = value === dueDate;
+              const value = toISODate(new Date(
+                visibleMonth.getFullYear(),
+                visibleMonth.getMonth(),
+                day,
+              ));
+              const isSelected = value === selectedDate;
+              const isDueDate = value === dueDate;
 
-            return (
-              <View key={value} style={{ width: `${100 / 7}%` }} className="items-center py-0.5">
-                <Pressable
-                  onPress={() => selectDate(value)}
-                  className={`h-9 w-9 rounded-full items-center justify-center ${
-                    isSelected ? 'bg-primary-600' : isDueDate ? 'bg-accent-100' : 'bg-transparent'
-                  }`}
-                  style={isDueDate && !isSelected ? { backgroundColor: isDark ? c.chip : '#d0f2f0' } : undefined}
-                >
-                  <Text
-                    variant="label"
-                    style={{
-                      color: isSelected ? '#fff' : isDueDate ? c.section : c.text,
-                      fontWeight: isSelected || isDueDate ? '700' : '500',
-                    }}
+              return (
+                <View key={value} className="flex-1 items-center py-0.5">
+                  <Pressable
+                    onPress={() => selectDate(value)}
+                    className={`h-9 w-9 rounded-full items-center justify-center ${
+                      isSelected ? 'bg-primary-600' : isDueDate ? 'bg-accent-100' : 'bg-transparent'
+                    }`}
+                    style={isDueDate && !isSelected ? { backgroundColor: isDark ? c.chip : '#d0f2f0' } : undefined}
                   >
-                    {day}
-                  </Text>
-                </Pressable>
-              </View>
-            );
-          })}
-        </View>
+                    <Text
+                      variant="label"
+                      style={{
+                        color: isSelected ? '#fff' : isDueDate ? c.section : c.text,
+                        fontWeight: isSelected || isDueDate ? '700' : '500',
+                      }}
+                    >
+                      {day}
+                    </Text>
+                  </Pressable>
+                </View>
+              );
+            })}
+          </View>
+        ))}
       </View>
 
       {!!error && (
