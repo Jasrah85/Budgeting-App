@@ -79,7 +79,7 @@ export default function DashboardScreen() {
             accessibilityIgnoresInvertColors
           />
           <Text style={{ color: 'rgba(255,255,255,0.65)', fontSize: 13, fontWeight: '700', letterSpacing: 0.5 }}>
-            Clarity
+            NextDollar
           </Text>
         </View>
         {/* Greeting */}

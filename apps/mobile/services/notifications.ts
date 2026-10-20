@@ -35,7 +35,7 @@ export async function configureNotificationChannel() {
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
     name: 'Bill reminders',
     importance: Notifications.AndroidImportance.HIGH,
-    description: 'Reminders for upcoming Clarity bills.',
+    description: 'Reminders for upcoming NextDollar bills.',
     vibrationPattern: [0, 250, 250, 250],
     lightColor: '#4ECDC4',
   });

@@ -196,7 +196,7 @@ export default function SettingsScreen() {
         setScheduledReminderCount(0);
         Alert.alert(
           'Notifications disabled',
-          'Clarity needs notification permission before it can schedule bill reminders.',
+          'NextDollar needs notification permission before it can schedule bill reminders.',
         );
         return;
       }

@@ -32,7 +32,7 @@ export function AppHeader() {
           letterSpacing: 0.3,
         }}
       >
-        Clarity
+        NextDollar
       </Text>
     </View>
   );

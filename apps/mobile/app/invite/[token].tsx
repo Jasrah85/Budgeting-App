@@ -165,7 +165,7 @@ export default function InviteScreen() {
             Already in a household
           </Text>
           <Text variant="body" style={{ color: c.mutedText, textAlign: 'center', marginBottom: 32 }}>
-            Your account is already linked to a household. Each Clarity account can only belong to one
+            Your account is already linked to a household. Each NextDollar account can only belong to one
             household at a time.
           </Text>
           <Pressable
