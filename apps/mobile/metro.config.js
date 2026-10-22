@@ -2,19 +2,9 @@ const { getDefaultConfig } = require('expo/metro-config');
 const { withNativeWind } = require('nativewind/metro');
 const path = require('path');
 
-const projectRoot = __dirname;
-const monorepoRoot = path.resolve(projectRoot, '../..');
-
-const config = getDefaultConfig(projectRoot);
-
-config.watchFolders = [monorepoRoot];
-
-config.resolver.nodeModulesPaths = [
-  path.resolve(projectRoot, 'node_modules'),
-  path.resolve(monorepoRoot, 'node_modules'),
-];
-
-config.resolver.disableHierarchicalLookup = true;
+// Monorepo support (watchFolders, nodeModulesPaths) is configured
+// automatically by expo/metro-config since SDK 52 — don't override it.
+const config = getDefaultConfig(__dirname);
 
 // react-native-reanimated v4 and react-native-worklets point their
 // "react-native" package.json field at "src/index" (raw TypeScript source).
